@@ -127,7 +127,7 @@ html,body{margin:0;background:#FFFFFF}
   if (!still) setInterval(function () { st.w = (st.w + 1) % words.length; render(); }, 2200);
   var fit = document.getElementById('fit'), stage = document.getElementById('stage'), root = stage.firstElementChild;
   var W = root.offsetWidth, Ht = root.offsetHeight;
-  function scale() { var s = Math.min(1, fit.clientWidth / W); stage.style.transform = 'scale(' + s + ')'; fit.style.height = (Ht * s) + 'px'; }
+  function scale() { var s = Math.min(1, fit.clientWidth / W, window.innerHeight / Ht); stage.style.transform = 'scale(' + s + ')'; stage.style.marginLeft = Math.max(0, (fit.clientWidth - W * s) / 2) + 'px'; fit.style.height = (Ht * s) + 'px'; }
   window.addEventListener('resize', scale);
   scale(); render();
 })();
